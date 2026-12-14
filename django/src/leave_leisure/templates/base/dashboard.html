@@ -1,0 +1,132 @@
+{% load static %}
+{% load menu_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Home / LeaveLeisure{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/bulma.min.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/all.min.css' %}">
+
+</head>
+
+<body>
+  <div class="columns is-gapless is-mobile">
+    <!-- Sidebar -->
+    <aside class="sidebar p-4">
+      <img src="{% static 'leave_leisure/images/logo/title-logo.png' %}" alt="LeaveLeisure Logo" class="ml-2" />
+      <aside class="menu mt-5">
+        <ul class="menu-list">
+          {% menu_item 'home' 'fa-chart-bar' 'Overview' %}
+          {% menu_item 'leave_request_create' 'fa-paper-plane' 'Manage Leaves' %}
+          {% menu_item 'leave_request_list' 'fa-folder-open' 'Activity' %}
+          {% menu_item 'attendance_list' 'fa-calendar-check' 'Attendance' %}
+        </ul>
+        {% comment %}
+        <p class="menu-label mt-5">Your teams</p>
+        <ul class="menu-list">
+          <li><a>Team 1</a></li>
+          <li><a>Team 2</a></li>
+          <li><a>Team 3</a></li>
+        </ul>
+        {% endcomment %}
+      </aside>
+    </aside>
+
+    <div class="column">
+      <nav class="navbar px-4 py-1 is-flex is-justify-content-space-between is-align-items-center">
+        <div class="navbar-brand is-align-items-center">
+          <nav class="breadcrumb" aria-label="breadcrumbs">
+            <ul>
+              <li>
+                <a href="/">
+                  <span class="icon is-small">
+                    <i class="fas fa-home pt-1" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+              {% block breadcrumbs %}
+              <li class="is-active">
+                <a href="#" aria-current="page">Overview</a>
+              </li>
+              {% endblock %}
+            </ul>
+          </nav>
+        </div>
+
+        <div class="navbar-end is-flex is-align-items-center">
+          {% if request.resolver_match.url_name != 'notifications' %}
+          <div class="navbar-item has-dropdown is-hoverable">
+            <div class="navbar-link is-arrowless">
+              <span class="icon is-small mr-2">
+                <i class="fas fa-bell"></i>
+              </span>
+            </div>
+            <div class="navbar-dropdown is-boxed is-arrowless">
+              <a class="navbar-item">
+                Notifications bla bla bla
+              </a>
+            </div>
+          </div>
+          {% else %}
+            <a href="#" class="navbar-item">
+              <span class="icon is-small mr-2">
+                <i class="fas fa-bell"></i>
+              </span>
+            </a>
+          {% endif %} 
+          <div class="navbar-item is-hidden-touch">&#xFFE8;</div>
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link no-arrow-padding-mobile">
+              <div class="avatar">
+                <img
+                  src="{% if user.profile_picture %}{{ user.profile_picture.url }}{% else %}{% static 'leave_leisure/images/default.png' %}{% endif %}"
+                  alt="Profile picture" />
+              </div>
+              <span class="is-hidden-touch">{{ user.get_full_name|default:user.username }}</span>
+            </a>
+
+            <div class="navbar-dropdown is-boxed">
+              <a class="navbar-item">
+                Your Profile
+              </a>
+              <a class="navbar-item" href="{% url 'logout' %}">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <section class="section content">
+        <div class="container pt-5">
+          {% block section %}
+          {% endblock %}
+        </div>
+
+
+        <footer class="is-hidden-mobile mt-5">
+          <div class="columns is-mobile is-vcentered">
+            <div class="column has-text-left">&copy; 2025 LeaveLeisure</div>
+            <div class="column has-text-right">
+              Made with <a href="https://www.djangoproject.com/" target="_blank" rel="noopener noreferrer">Django</a> and <a href="https://bulma.io/" target="_blank" rel="noopener noreferrer">Bulma</a> CSS
+            </div>
+          </div>
+        </footer>
+
+        <nav class="mobile-bottom-nav is-hidden-tablet">
+          {% menu_item 'home' 'fa-chart-bar' 'Overview' 'partials/mobile_menu_item.html' %}
+          {% menu_item 'leave_request_create' 'fa-paper-plane' 'Request' 'partials/mobile_menu_item.html' %}
+          {% menu_item 'leave_request_list' 'fa-folder-open' 'Activity' 'partials/mobile_menu_item.html' %}
+          {% menu_item 'attendance_list' 'fa-calendar-check' 'Attendance' 'partials/mobile_menu_item.html' %}
+          </a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</body>
+
+</html>

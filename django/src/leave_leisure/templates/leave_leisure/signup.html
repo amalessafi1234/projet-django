@@ -1,0 +1,76 @@
+{% extends "../base/auth.html" %}
+
+{% block title %} Sign up to LeaveLeisure {% endblock %}
+
+{% block background %}leave_leisure/images/background/pexels-pixabay-163064.jpg{% endblock %}
+
+{% block body-title %}Start your journey with <em>LeaveLeisure</em>{% endblock %}
+
+{% block body-subtitle %}Join teams simplifying time-off management. Set up your account in seconds{% endblock %}
+
+{% block body-features %}{% endblock %}
+
+{% block form %}
+<form method="POST">
+  {% csrf_token %}
+  {% if error %}
+    <div class="notification is-danger">{{ error }}</div>
+  {% endif %}
+  <div class="field">
+    <div class="columns">
+      <div class="column">
+        <label class="label">First Name</label>
+        <div class="control">
+          <input class="input" type="text" name="first_name" placeholder="Enter first name" required />
+        </div>
+      </div>
+      <div class="column">
+        <label class="label">Last Name</label>
+        <div class="control">
+          <input class="input" type="text" name="last_name" placeholder="Enter last name" required />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="field">
+    <label class="label">Department</label>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <select name="department" required>
+          <option value="" disabled selected>Select department</option>
+          {% for dep in departments %}
+            <option value="{{ dep.id }}">{{ dep.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="field">
+    <label class="label">Email</label>
+    <div class="control">
+      <input class="input" type="email" name="email" placeholder="example@company.com" required />
+    </div>
+  </div>
+  <div class="field">
+    <label class="label">Password</label>
+    <div class="control">
+      <input class="input" type="password" name="password" placeholder="Your Password" required />
+    </div>
+  </div>
+  <div class="field mt-4">
+    <div class="control">
+      <button type="submit" class="button is-link is-fullwidth">
+        Sign Up
+      </button>
+    </div>
+  </div>
+</form>
+<p class="has-text-centered mt-4">
+  Already have an account?
+  <a href="{% url 'login' %}">Log in here</a>.
+</p>
+{% endblock %}
+
+{% block background-source %}https://www.pexels.com/photo/close-up-photography-of-yellow-green-red-and-brown-plastic-cones-on-white-lined-surface-163064/{% endblock %}
+
+{% block background-author %}Pixabay{% endblock %}

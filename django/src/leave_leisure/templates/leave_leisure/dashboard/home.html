@@ -1,0 +1,164 @@
+{% extends "../../base/dashboard.html" %}
+{% load status_tags %}
+{% load leave_extras %}
+
+{% block section %}
+<h1>Leave Balance</h1>
+<div class="columns is-multiline pt-2">
+  {% for balance in leave_balances %}
+  <div class="column is-3">
+    <div class="box">
+      <p class="heading is-flex is-justify-content-space-between is-align-items-center">
+        {{ balance.leave_type.name }}
+        <span class="icon has-text-{% cycle 'primary' 'link' 'info' 'success' 'warning' 'danger' %}">
+          <i class="fas fa-lg {{ balance.leave_type.icon_class }}"></i>
+        </span>
+      </p>
+      <p class="title">{{ balance.days_used }} days</p>
+      <p class="subtitle is-size-7">{{ balance.balance_days }} days remaining</p>
+      <progress
+        class="progress is-small is-{% cycle 'primary' 'link' 'info' 'success' 'warning' 'danger' %}"
+        value="{{ balance.days_used|floatformat:2 }}"
+        max="{{ balance.leave_type.max_days|default:1 }}"
+      ></progress>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h1>Work Insights</h1>
+<div class="columns">
+  <div class="column is-4">
+    <div class="box">
+      <p class="heading is-flex is-justify-content-space-between is-align-items-center">
+        Attendance Rate
+        <span class="icon has-text-primary">
+          <i class="fas fa-lg fa-clock"></i>
+        </span>
+      </p>
+      <p class="title has-text-centered {% if user.attendance_rate >= 90 %}has-text-success{% elif user.attendance_rate >= 60 %}has-text-warning{% else %}has-text-danger{% endif %}">
+        {{ user.attendance_rate }} %
+      </p>
+    </div>
+  </div>
+  <div class="column is-4">
+    <div class="box">
+      <p class="heading is-flex is-justify-content-space-between is-align-items-center ">
+        Approval Rate
+        <span class="icon has-text-success">
+          <i class="fas fa-lg fa-check"></i>
+        </span>
+      </p>
+      {% if user.leave_requests.count %}
+      <p class="title has-text-centered {% if user.approval_rate >= 90 %}has-text-success{% elif user.approval_rate >= 60 %}has-text-warning{% else %}has-text-danger{% endif %}">
+        {{ user.approval_rate }} %
+      </p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="column is-4">
+    <div class="box">
+      <p class="heading is-flex is-justify-content-space-between is-align-items-center">
+        Total Requests
+        <span class="icon has-text-info">
+          <i class="fas fa-lg fa-arrow-up-9-1"></i>
+        </span>
+      </p>
+      <p class="title has-text-centered has-text-info">{{ user.leave_requests.count }}</p>
+    </div>
+  </div>
+</div>
+<!-- Yearly stats -->
+<h1>What's Ahead</h1>
+<div class="columns">
+  <!-- Upcoming Leave -->
+<div class="column is-6">
+    <div class="box">
+      {% if upcoming_leave %}
+        <p class="heading is-flex is-justify-content-space-between is-align-items-center">
+          Your Upcoming Leave
+          <button class="button is-small {{ upcoming_leave.status|status_to_button }} is-outlined">
+            {{ upcoming_leave.status|capfirst }}
+          </button>
+        </p>
+        <p><strong>{{ upcoming_leave.leave_type.name }}</strong></p>
+        <p class="{{ upcoming_leave.status|status_to_text }}">{{ upcoming_leave|format_leave_dates }}</p>
+      {% else %}
+        <p class="has-text-centered">No upcoming leave.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Upcoming Holiday -->
+  <div class="column is-6">
+    <div class="box">
+      <p class="heading">Next Company Holiday</p>
+      <!-- Show the next holiday for the user here -->
+      <p><strong>{{ next_holiday.name }}</strong></p>
+      <p class="has-text-primary">{{ next_holiday.start_date }}</p>
+    </div>
+  </div>
+</div>
+
+
+<h1>Recent Activity</h1>
+<!-- Recent Requests Table: Show Latest 3 requests of the user only -->
+<div class="box mt-5">
+  <h2 class="heading is-flex is-justify-content-space-between is-align-items-center">
+          Recent Leave Requests
+          <a href="{% url 'leave_request_list' %}" class="button is-link">
+            View All
+          </a>
+  </h2>
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in recent_requests %}
+      <tr>
+        <td>{{ req|format_leave_dates }}</td>
+        <td>{{ req.leave_type.name }}</td>
+        <td>
+          <span class="tag {{ req.status|status_to_tag }}">{{ req.status|capfirst }}</span>
+        </td>
+        <td>{{ req.get_period }} days</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<!-- Recent Absences Table: Show Latest 3 absences of the user only max -->
+ <!-- If there are no absences, hide this section -->
+<div class="box mt-5">
+  <h2 class="heading is-flex is-justify-content-space-between is-align-items-center">
+    Recent Absences
+    <a href="{% url 'leave_request_list' %}" class="button is-link">
+      View All
+    </a>
+  </h2>
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    {% if absences %}
+    <tbody>
+      {% for absence in absences %}
+      <tr>
+        <td>{{ absence.date }}</td>
+        <td>{{ absence.reason|default:"Unspecified" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endif %}
+  </table>
+</div>
+{% endblock %}

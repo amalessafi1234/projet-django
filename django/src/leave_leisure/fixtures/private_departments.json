@@ -1,0 +1,74 @@
+[
+  {
+    "model": "yourapp.department",
+    "pk": 1,
+    "fields": {
+      "name": "Executive/Management",
+      "code": "EXE",
+      "description": "Provides leadership and strategic direction."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 2,
+    "fields": {
+      "name": "Finance/Accounting",
+      "code": "FIN",
+      "description": "Manages revenues, expenses, and financial reporting."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 3,
+    "fields": {
+      "name": "Human Resources",
+      "code": "HR",
+      "description": "Oversees recruitment, development, and employee relations."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 4,
+    "fields": {
+      "name": "Operations/Production",
+      "code": "OPS",
+      "description": "Responsible for delivering products or services."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 5,
+    "fields": {
+      "name": "Sales and Marketing",
+      "code": "MKT",
+      "description": "Drives customer acquisition and brand promotion."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 6,
+    "fields": {
+      "name": "Research and Development",
+      "code": "R&D",
+      "description": "Innovates and develops new products/services."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 7,
+    "fields": {
+      "name": "IT/Tech Support",
+      "code": "IT",
+      "description": "Supports technological infrastructure and development."
+    }
+  },
+  {
+    "model": "yourapp.department",
+    "pk": 8,
+    "fields": {
+      "name": "Legal/Compliance",
+      "code": "LEG",
+      "description": "Ensures business operations meet legal standards."
+    }
+  }
+]

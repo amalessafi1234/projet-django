@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}LeaveLeisure – Smarter Leave Management{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/bulma.min.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'leave_leisure/css/all.min.css' %}">
+
+  <style>
+    .bg {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url("{% static '' %}{% block background %}leave_leisure/images/background/pexels-atbo-66986-245240.jpg{% endblock %}");
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+
+<body class="bg">
+  <div class="container is-flex">
+    <div
+      class="left-section is-flex is-justify-content-center is-align-items-center has-text-centered is-hidden-mobile">
+      <section class="hero">
+        <div class="hero-body">
+          <p class="title has-text-white has-text-weight-light">{% block body-title %}Welcome to <em>LeaveLeisure</em>{% endblock %}
+          </p>
+          <p class="subtitle has-text-white mt-2">{% block body-subtitle %}
+            Your central hub for managing employee time off with clarity and
+            efficiency. {% endblock %}
+          </p>
+        </div>
+        {% block body-features %}
+        <ul class="mx-auto has-text-weight-bold">
+          <li class="is-flex mb-2 has-text-white">
+            <span class="icon mr-2">
+              <i class="fas fa-lg fa-paper-plane"></i>
+            </span>
+            <span>Effortless Leave Requests</span>
+          </li>
+          <li class="is-flex mb-2 has-text-white">
+            <span class="icon mr-2">
+              <i class="fas fa-lg fa-calendar-check"></i>
+            </span>
+            <span>Live leave tracking for your team</span>
+          </li>
+          <li class="is-flex mb-2 has-text-white">
+            <span class="icon mr-2">
+              <i class="fas fa-lg fa-bell"></i>
+            </span>
+            <span>Instant Notifications & Updates</span>
+          </li>
+          <li class="is-flex mb-2 has-text-white">
+            <span class="icon mr-2">
+              <i class="fas fa-lg fa-mobile-alt"></i>
+            </span>
+            <span>Automated approvals and notifications</span>
+          </li>
+        </ul>
+        {% endblock %}
+      </section>
+    </div>
+    <div class="right-section is-flex is-align-items-center is-justify-content-center">
+      <div class="form-wrapper is-flex is-flex-direction-column is-align-items-center p-4">
+        <div class="has-text-centered mb-4">
+          <img src="{% static 'leave_leisure/images/logo/title-logo.png' %}" alt="LeaveLeisure Logo" class="image">
+        </div>
+        <div class="box is-shadowless">
+          {% block form %}
+          <form method="POST">
+            {% csrf_token %}
+            {% if error %}
+              <div class="notification is-danger">{{ error }}</div>
+            {% endif %}
+            <div class="field">
+              <label class="label">Email</label>
+              <div class="control">
+                <input class="input" type="email" name="email" placeholder="example@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label class="label">Password</label>
+              <div class="control">
+                <input class="input" type="password" name="password" placeholder="Your Password" required />
+              </div>
+            </div>
+            <div class="field is-flex is-justify-content-space-between is-align-items-center">
+              <label class="checkbox">
+                <input type="checkbox" name="remember_me" /> Remember Me
+              </label>
+              <a href="{% url 'forgot' %}" class="is-size-7 is-underlined">Forgot password?</a>
+            </div>
+            <div class="field mt-3">
+              <div class="control">
+                <button type="submit" class="button is-link is-fullwidth">
+                  Log In
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="has-text-centered mt-4">
+            Don't have an account yet?
+            <a href="{% url 'signup' %}">Sign up here</a>.
+          </p>
+          {% endblock %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer-section has-text-white is-size-7 is-flex is-justify-content-center is-align-items-center has-text-centered">
+    <div class="footer-item">
+      <a href="{% url 'contact' %}">Contact Us</a>
+    </div>
+    <div class="footer-item">
+      &copy; {% now "Y" %} LeiveLeisure
+    </div>
+    <div class="footer-item">
+      Background by
+      <a
+        href="{% block background-source %}https://www.pexels.com/photo/round-black-wooden-table-with-4-chairs-245240/{% endblock %}">
+        {% block background-author %}ATBO{% endblock %}
+      </a>
+    </div>
+  </footer>
+</body>
+
+</html>

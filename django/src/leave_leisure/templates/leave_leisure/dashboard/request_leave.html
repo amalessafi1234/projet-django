@@ -1,0 +1,113 @@
+{% extends "../../base/dashboard.html" %}
+{% load leave_extras %}
+
+{% block title %}Manage Leaves / LeaveLeisure{% endblock %}
+
+{% block breadcrumbs %}
+  <li class="is-active">
+    <a href="#" aria-current="page">Manage Leaves</a>
+  </li>
+{% endblock %}
+
+{% block section %}
+<h1>Create Request</h1>
+<div class="box">
+  {% if success %}
+    <div class="notification is-success">Leave request submitted successfully.</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="field">
+      <label class="label">{{ form.leave_type.label }}</label>
+      <div class="control">
+        {{ form.leave_type }}
+        {{ form.leave_type.errors }}
+      </div>
+    </div>
+    <div class="field">
+      <label class="label">{{ form.start_date.label }}</label>
+      <div class="control">
+        {{ form.start_date }}
+        {{ form.start_date.errors }}
+      </div>
+    </div>
+    <div class="field">
+      <label class="label">{{ form.end_date.label }}</label>
+      <div class="control">
+        {{ form.end_date }}
+        {{ form.end_date.errors }}
+      </div>
+    </div>
+    <div class="field">
+      <label class="label">{{ form.reason.label }}</label>
+      <div class="control">
+        {{ form.reason }}
+        {{ form.reason.errors }}
+      </div>
+    </div>
+    <div class="field is-grouped is-grouped-right">
+      <div class="control">
+        <button class="button is-link" type="submit">Submit Request</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<h1 class="mt-6">Edit Pending Requests</h1>
+{% if pending_requests %}
+<div class="columns is-multiline">
+    {% for req, edit_form in pending_requests %}
+    <div class="column is-4">
+        <div class="box">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="request_id" value="{{ req.id }}">
+                {{ edit_form.non_field_errors }}
+                <div class="field">
+                    <label class="label">{{ edit_form.leave_type.label }}</label>
+                    <div class="control">
+                        <div class="select is-fullwidth">
+                            {{ edit_form.leave_type }}
+                        </div>
+                        {{ edit_form.leave_type.errors }}
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">{{ edit_form.start_date.label }}</label>
+                    <div class="control">
+                        {{ edit_form.start_date }}
+                        {{ edit_form.start_date.errors }}
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">{{ edit_form.end_date.label }}</label>
+                    <div class="control">
+                        {{ edit_form.end_date }}
+                        {{ edit_form.end_date.errors }}
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">{{ edit_form.reason.label }}</label>
+                    <div class="control">
+                        {{ edit_form.reason }}
+                        {{ edit_form.reason.errors }}
+                    </div>
+                </div>
+                <div class="field is-grouped is-grouped-right">
+                    <div class="control">
+                        <button class="button is-link is-small" type="submit">Save</button>
+                    </div>
+                    <div class="control">
+                        <a href="{% url 'delete_leave_request' req.id %}" class="button is-danger is-small">Delete</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="has-text-grey">No pending requests to edit.</p>
+{% endif %}
+{% endblock %}

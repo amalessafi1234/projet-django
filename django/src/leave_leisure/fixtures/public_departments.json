@@ -1,0 +1,74 @@
+[
+  {
+    "model": "leave_leisure.department",
+    "pk": 1,
+    "fields": {
+      "name": "Administration",
+      "code": "ADM",
+      "description": "Handles internal coordination and administrative support."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 2,
+    "fields": {
+      "name": "Finance/Budget",
+      "code": "FIN",
+      "description": "Manages public funds, budgeting, and expenditures."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 3,
+    "fields": {
+      "name": "Human Resources",
+      "code": "HR",
+      "description": "Manages staffing, benefits, and personnel matters."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 4,
+    "fields": {
+      "name": "Operations/Field Services",
+      "code": "OPS",
+      "description": "Executes government programs and delivers public services."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 5,
+    "fields": {
+      "name": "Policy and Planning",
+      "code": "PLP",
+      "description": "Develops strategic plans and policy recommendations."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 6,
+    "fields": {
+      "name": "Legal/Compliance",
+      "code": "LEG",
+      "description": "Ensures adherence to laws, regulations, and policies."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 7,
+    "fields": {
+      "name": "IT/Information Services",
+      "code": "IT",
+      "description": "Manages technology and data infrastructure."
+    }
+  },
+  {
+    "model": "leave_leisure.department",
+    "pk": 8,
+    "fields": {
+      "name": "Public Relations/Communications",
+      "code": "PR",
+      "description": "Handles public engagement and communication."
+    }
+  }
+]

@@ -1,0 +1,50 @@
+.container {
+  height: 100%;
+}
+
+.left-section {
+  flex: 1;
+  padding: 2rem;
+}
+
+.right-section {
+  flex: 1;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.logo-img {
+  max-width: 150px;
+  height: auto;
+}
+
+.footer-section {
+  position: absolute;
+  bottom: 1rem;
+  width: 100%;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-item {
+  max-width: 140px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .right-section {
+    height: 50vh;
+    width: 100%;
+    opacity: 0.95;
+  }
+
+  .footer-item {
+    min-width: 100px;
+  }
+}

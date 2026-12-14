@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h2>Import Holidays by Country</h2>
+<form method="post">{% csrf_token %}
+    <p>
+        Detected country code: <strong>{{ detected_country }}</strong><br/>
+        You can change it if you want to import holidays for a different country.
+    </p>
+    <label for="country_code">Country Code (e.g. US, IN, GB):</label>
+    <input type="text" id="country_code" name="country_code" value="{{ detected_country }}" required maxlength="2" style="text-transform:uppercase;" />
+    <button type="submit" class="button">Import Holidays</button>
+</form>
+{% endblock %}

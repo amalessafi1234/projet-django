@@ -1,0 +1,68 @@
+[
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 1,
+    "fields": {
+      "name": "Annual Leave",
+      "description": "Annual leave is the amount of paid time off (PTO) an employee can take from work each year.",
+      "max_days": 22,
+      "icon_class": "fa-calendar-day",
+      "female_only": false
+    }
+  },
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 2,
+    "fields": {
+      "name": "Sick Leave",
+      "description": "Sick leave is the amount of paid time off (PTO) an employee can use to stay home to address their health needs without losing pay.",
+      "max_days": 365,
+      "icon_class": "fa-notes-medical",
+      "female_only": false
+    }
+  },
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 3,
+    "fields": {
+      "name": "Paternal Leave",
+      "description": "Paternity leave is the amount of paid time off (PTO) a parent can use to care for a baby.",
+      "max_days": 3,
+      "icon_class": "fa-baby",
+      "female_only": false
+    }
+  },
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 4,
+    "fields": {
+      "name": "Maternity Leave",
+      "description": "Maternity leave is the amount of paid time off (PTO) a mother can use to care of a baby.",
+      "max_days": 98,
+      "icon_class": "fa-baby-carriage",
+      "female_only": true
+    }
+  },
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 5,
+    "fields": {
+      "name": "Bereavement Leave",
+      "description": "Bereavement Leave is the amount of paid time off (PTO) an employee can take following the death of a family member, close relative or friend.",
+      "max_days": 3,
+      "icon_class": "fa-heart-broken",
+      "female_only": false
+    }
+  },
+  {
+    "model": "leave_leisure.leavetype",
+    "pk": 6,
+    "fields": {
+      "name": "Unpaid Leave",
+      "description": "Unpaid leave is time off without pay.",
+      "max_days": 3,
+      "icon_class": "fa-hourglass-half",
+      "female_only": false
+    }
+  }
+]

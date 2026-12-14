@@ -1,0 +1,158 @@
+:root {
+  --border-base-color: 64, 70, 84; /* Define RGB values without alpha */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border-base-color: 171, 177, 191;
+  }
+}
+
+h1 {
+  font-weight: 300 !important;
+}
+
+h2 {
+  font-weight: 200 !important;
+}
+
+aside img {
+  max-width: 140px;
+}
+
+.sidebar {
+  position: fixed;
+  overflow-y: auto; /* scroll if its content is taller than the viewport */
+  width: 220px;
+  height: 100vh;
+  border-right: 2px solid rgba(var(--border-base-color), 0.05);
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 220px;
+  right: 0;
+  height: 3.25rem; /* default navbar height in Bulma */
+  border-bottom: 2px solid rgba(var(--border-base-color), 0.05);
+}
+
+.vl {
+  border-left: 1px solid;
+  height: 23px;
+}
+
+.navbar-link:hover {
+  background-color: transparent !important;
+  color: var(--bulma-link-on-scheme);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.navbar-item img {
+  max-height: none !important;
+}
+
+.section {
+  margin-left: 220px;
+}
+
+.box {
+  position: relative;
+  border: 2px solid rgba(var(--border-base-color), 0.05);
+  box-shadow: 0 1px 2px rgba(var(--border-base-color), 0.03);
+}
+
+.mobile-bottom-nav {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-color: var(--bulma-scheme-main);
+  border-top: 2px solid rgba(var(--border-base-color), 0.05);
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+}
+
+.mobile-bottom-nav .nav-item {
+  text-align: center;
+  flex: 1;
+  padding: 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--bulma-text-l);
+}
+
+.mobile-bottom-nav .nav-item.is-active {
+  color: var(--bulma-link-on-scheme);
+}
+
+.mobile-bottom-nav .nav-item .icon {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 1023px) {
+  .navbar-item.has-dropdown .navbar-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    left: auto !important;
+    /* unset default left */
+    right: 0 !important;
+    /* align dropdown's right edge to parent */
+    min-width: 10rem;
+    display: none !important;
+    /* hide initially */
+    z-index: 20;
+  }
+
+  .navbar-dropdown.is-boxed {
+    border: 1px solid rgba(64, 70, 84, 0.1) !important; /* match your light gray tone */
+    border-radius: 6px !important; /* same as Bulma’s small radius */
+    padding: 0.5rem 0 !important; /* vertical padding */
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1) !important; /* soft shadow */
+  }
+
+  .navbar-link.no-arrow-padding-mobile {
+    padding-right: 0.7rem !important;
+    /* or whatever minimal padding you want */
+  }
+
+  .navbar-item.has-dropdown:hover .navbar-dropdown {
+    display: block !important;
+  }
+
+  .navbar-link::after {
+    display: none !important;
+    margin: 0 !important;
+    content: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    left: 0; /* when sidebar disappears, navbar spans full width */
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .section {
+    margin-left: 0;
+  }
+}
